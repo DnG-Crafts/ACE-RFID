@@ -2,8 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.NFC" />
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
     <uses-feature android:name="android.hardware.nfc" android:required="true" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
@@ -42,6 +40,9 @@
         </activity>
     </application>
     <queries>
+        <!-- Android's NFC service, whose tag sound the app plays. -->
+        <package android:name="com.android.nfc" />
+        <package android:name="com.google.android.nfc" />
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
