@@ -49,6 +49,7 @@ import dngsoftware.acerfid.ui.CustomTagDialog;
 import dngsoftware.acerfid.ui.Dialogs;
 import dngsoftware.acerfid.ui.FilamentDialog;
 import dngsoftware.acerfid.ui.Sounds;
+import dngsoftware.acerfid.ui.SpoolmanDialog;
 import dngsoftware.acerfid.ui.TagActions;
 import dngsoftware.acerfid.ui.TagMemoryAdapter;
 import dngsoftware.acerfid.ui.TagMemoryDialog;
@@ -252,6 +253,8 @@ public class MainActivity extends AppCompatActivity implements NfcSession.Listen
             // Backups are recognised by content, since file apps disagree on their type.
             Dialogs.confirm(this, R.string.import_database, getString(R.string.import_database_message),
                     R.string.import_txt, () -> launch(importPicker, new String[]{"*/*"}));
+        } else if (id == R.id.nav_spoolman) {
+            SpoolmanDialog.show(this, this, this::openColorPicker);
         } else if (id == R.id.nav_manual) {
             CustomTagDialog.show(this, this, this::openColorPicker);
         } else if (id == R.id.nav_format) {

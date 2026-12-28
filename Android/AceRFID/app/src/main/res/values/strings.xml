@@ -98,4 +98,12 @@
     <string name="import_database_message">Restore database from file\n\nfilament_database.db</string>
     <string name="database_export_failed">"Database export failed: "</string>
     <string name="database_import_failed">"Database import failed: "</string>
+    <string name="spoolman">Spoolman</string>
+    <string name="spoolman_url_hint">Spoolman URL (e.g. http://192.168.68.200:7912)</string>
+    <string name="spoolman_fetch">Fetch</string>
+    <string name="spoolman_search_hint">Search by #ID, brand, name, or material</string>
+    <string name="spoolman_select_spool">Select a spool above</string>
+    <string name="spoolman_fetch_failed">"Spoolman fetch failed: "</string>
+    <string name="spoolman_url_required">Enter a Spoolman URL first</string>
+    <string name="edit">Edit</string>
 </resources>

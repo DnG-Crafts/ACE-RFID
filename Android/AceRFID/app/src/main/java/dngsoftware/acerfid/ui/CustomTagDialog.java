@@ -31,16 +31,22 @@ public final class CustomTagDialog {
     private final ManualDialogBinding views;
 
     public static void show(AppCompatActivity activity, TagActions actions, ColorChooser colorChooser) {
-        new CustomTagDialog(activity, actions, colorChooser);
+        new CustomTagDialog(activity, actions, colorChooser, defaults());
     }
 
-    private CustomTagDialog(AppCompatActivity activity, TagActions actions, ColorChooser colorChooser) {
+    public static void show(AppCompatActivity activity, TagActions actions, ColorChooser colorChooser,
+                            TagData initial) {
+        new CustomTagDialog(activity, actions, colorChooser, initial == null ? defaults() : initial);
+    }
+
+    private CustomTagDialog(AppCompatActivity activity, TagActions actions, ColorChooser colorChooser,
+                            TagData initial) {
         this.activity = activity;
         this.actions = actions;
         views = ManualDialogBinding.inflate(activity.getLayoutInflater());
         Dialog dialog = Dialogs.fullScreen(activity, views.getRoot());
 
-        fill(defaults());
+        fill(initial);
         validate(views.txttype, 1, 0);
         validate(views.txtcolor, 8, R.string.minimum_8_characters_required);
         validate(views.txtlength, 2, R.string.the_length_is_too_short);

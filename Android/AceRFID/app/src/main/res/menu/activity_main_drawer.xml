@@ -37,6 +37,10 @@
                 android:icon="@drawable/twotone_layers_clear_24"
                 android:title="@string/format_tag" />
             <item
+                android:id="@+id/nav_spoolman"
+                android:icon="@drawable/twotone_database_24"
+                android:title="@string/spoolman" />
+            <item
                 android:id="@+id/nav_manual"
                 android:icon="@drawable/twotone_settings_applications_24"
                 android:title="@string/custom_tag_data_input" />
