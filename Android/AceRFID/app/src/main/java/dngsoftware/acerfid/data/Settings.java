@@ -30,6 +30,14 @@ public enum Settings {
         preferences(context).edit().putBoolean(key, value).apply();
     }
 
+    public static String getSpoolmanUrl(Context context) {
+        return preferences(context).getString("spoolman_url", "");
+    }
+
+    public static void setSpoolmanUrl(Context context, String url) {
+        preferences(context).edit().putString("spoolman_url", url == null ? "" : url.trim()).apply();
+    }
+
     private static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences("Settings", Context.MODE_PRIVATE);
     }
